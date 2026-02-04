@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layout Test v1.2</title>
+    <style>
+        /* The "Boring" UI */
+        body { font-family: sans-serif; background: #f4f4f4; text-align: center; padding: 20px; }
+        .survey-container { max-width: 400px; margin: 60px auto; padding: 25px; background: white; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        button { background: #333; color: white; border: none; padding: 15px; width: 100%; border-radius: 8px; cursor: pointer; font-size: 16px; }
+
+        /* THE ORIGINAL SURPRISE (The version you sent her) */
+        #original-surprise { display: none; padding: 50px 20px; background: #fff; min-height: 100vh; }
+        .pink-text { color: #e91e63; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="survey-section" class="survey-container">
+        <h3>Layout Test v1.2</h3>
+        <p>1. How are you feeling post-exams?</p>
+        <input type="text" placeholder="Status...">
+
+        <p>2. Resumption Projection:</p>
+        <input type="text" placeholder="Early or My Choice?">
+
+        <p>3. Rate this layout (1-5):</p>
+        <input type="number" placeholder="Rating">
+
+        <button onclick="instantSwitch()">Submit Layout Test</button>
+    </div>
+
+    <div id="original-surprise">
+        <h1>Favour! ❤️</h1>
+        <p>I know the recordings from the old device were lost, but I wanted to make sure you knew this...</p>
+        <p>You've worked so hard, and I'm so proud of you.</p>
+        <hr style="width: 50%; margin: 20px auto;">
+        
+        <h3>Wait—Really?!... No take-backs allowed! 😉</h3>
+        <h2 class="pink-text">hehe🥲😁❤️</h2>
+
+        <audio id="bgMusic" loop>
+            <source src="foreversweet.m4a" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        function instantSwitch() {
+            // 1. Hide the questions
+            document.getElementById('survey-section').style.display = "none";
+            
+            // 2. Change the background to match your original surprise
+            document.body.style.background = "#fff0f5"; 
+
+            // 3. Show the original content immediately
+            var surprise = document.getElementById('original-surprise');
+            surprise.style.display = "block";
+
+            // 4. Play the music
+            var music = document.getElementById('bgMusic');
+            music.play().catch(function(e) {
+                console.log("Play blocked, but content is visible!");
+            });
+        }
+    </script>
+</body>
+  </html>
+  
